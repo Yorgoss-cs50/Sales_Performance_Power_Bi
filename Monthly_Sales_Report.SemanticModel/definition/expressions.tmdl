@@ -1,0 +1,86 @@
+expression Parameter1 = #"Sample File" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 346a7ea2-e81e-4c66-9536-1b68309dfe5f
+	queryGroup: 'Transform File from 02_connection_types\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File' =
+		let
+		    Source = Csv.Document(Parameter1,[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: bc565eb4-0195-482a-8ccc-26f204fda1aa
+	queryGroup: 'Transform File from 02_connection_types'
+
+	annotation PBI_ResultType = Table
+
+expression 'Sample File' =
+		let
+		    Source = Folder.Files("C:\Users\yorgo\Downloads\powerbi-ultimate-course\powerbi-ultimate-course\datasets\02_connection_types"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 0a7b2fa8-5bd1-42b3-9476-ba7022cef6dd
+	queryGroup: 'Transform File from 02_connection_types\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform File' =
+		let
+		    Source = (Parameter1) => let
+		        Source = Csv.Document(Parameter1,[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		    in
+		        #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File""}" ]
+	lineageTag: 457e03d6-b600-407f-8222-8296a01029f6
+	queryGroup: 'Transform File from 02_connection_types\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression Parameter2 = #"Sample File (2)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (2)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 6fb4ca27-7c82-4e8b-9c74-bf78a4d563e9
+	queryGroup: 'Transform File from MonthlySales\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (2)' =
+		let
+		    Source = Csv.Document(Parameter2,[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: f66647d6-8fa7-4830-93e6-d8c1233a7858
+	queryGroup: 'Transform File from MonthlySales'
+
+	annotation PBI_ResultType = Table
+
+expression 'Sample File (2)' =
+		let
+		    Source = Folder.Files("C:\Users\yorgo\Downloads\powerbi-ultimate-course\powerbi-ultimate-course\datasets\02_connection_types\MonthlySales"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: da3013ed-6262-4ad1-a821-f7cb9e0d24cc
+	queryGroup: 'Transform File from MonthlySales\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform File (2)' =
+		let
+		    Source = (Parameter2) => let
+		        Source = Csv.Document(Parameter2,[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		        #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		    in
+		        #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (2)""}" ]
+	lineageTag: 921c52bb-d9e4-479d-923e-488f7a51a949
+	queryGroup: 'Transform File from MonthlySales\Helper Queries'
+
+	annotation PBI_ResultType = Function
+

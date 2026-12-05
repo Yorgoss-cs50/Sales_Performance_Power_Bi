@@ -1,0 +1,88 @@
+table MonthlySales
+	lineageTag: 4e9c4144-d1ec-4fe0-bf5f-21f0bf9e1386
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: a7c8bc97-c2fc-4688-a1dc-5ccea4f70589
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: c115bff3-32e7-4a30-aed5-767cc07bf9f2
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: bdd31db8-4276-4145-b006-3d9256aef543
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: b9229656-ec95-465b-ab09-cc7c49fe7cea
+		summarizeBy: count
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: b0ff9ba8-e794-4bda-a970-6b4a97d330aa
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: int64
+		formatString: 0
+		lineageTag: 18da754b-fdb2-4d0d-8c8c-55d677c36709
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb1d179b-89bd-4925-90f3-cf44aafde4d5
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: f6a7eee4-5d60-43e7-a8b1-af41bec82108
+			defaultHierarchy: LocalDateTable_e28837bf-c5da-42b6-84b8-caa421485ba9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition MonthlySales = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\yorgo\Downloads\powerbi-ultimate-course\powerbi-ultimate-course\datasets\02_connection_types\MonthlySales"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (2)", each #"Transform File (2)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (2)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (2)", Table.ColumnNames(#"Transform File (2)"(#"Sample File (2)"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"OrderID", Int64.Type}, {"ProductID", Int64.Type}, {"CustomerID", Int64.Type}, {"Quantity", Int64.Type}, {"Sales", Int64.Type}, {"OrderDate", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

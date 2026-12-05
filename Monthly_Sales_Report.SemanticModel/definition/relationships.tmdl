@@ -1,0 +1,5 @@
+relationship f6a7eee4-5d60-43e7-a8b1-af41bec82108
+	joinOnDateBehavior: datePartOnly
+	fromColumn: MonthlySales.OrderDate
+	toColumn: LocalDateTable_e28837bf-c5da-42b6-84b8-caa421485ba9.Date
+

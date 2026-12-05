@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform File from 02_connection_types'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from 02_connection_types\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from MonthlySales'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Transform File from MonthlySales\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Sample File","Parameter1","Transform Sample File","Transform File","MonthlySales","Sample File (2)","Parameter2","Transform Sample File (2)","Transform File (2)"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table MonthlySales
+ref table DateTableTemplate_efd369e5-2563-4286-bdc9-8fdf2d8c6a52
+ref table LocalDateTable_e28837bf-c5da-42b6-84b8-caa421485ba9
+
+ref cultureInfo en-US
+
